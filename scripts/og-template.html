@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("../public/fonts/inter-latin.woff2")
+          format("woff2-variations");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("../public/fonts/space-grotesk-latin.woff2")
+          format("woff2-variations");
+        font-weight: 300 700;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        font-family: "Inter", sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(ellipse 55% 80% at 82% 45%, rgba(8, 123, 255, 0.24), transparent 70%),
+          radial-gradient(ellipse 40% 55% at 22% 110%, rgba(117, 75, 255, 0.19), transparent 72%),
+          #040b14;
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(142, 222, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(142, 222, 255, 0.06) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(ellipse 80% 90% at 65% 50%, #000, transparent 85%);
+      }
+
+      .fiber {
+        position: absolute;
+        inset: 0;
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 44px 56px 36px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-plate {
+        display: flex;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #ffffff, #effaff);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      }
+
+      .brand-plate img {
+        display: block;
+        width: auto;
+        height: 46px;
+      }
+
+      .location {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: rgba(184, 210, 231, 0.66);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .location i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #28eba6;
+        box-shadow: 0 0 0 4px rgba(40, 235, 166, 0.1), 0 0 14px rgba(40, 235, 166, 0.8);
+      }
+
+      .main {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding-top: 10px;
+      }
+
+      .copy {
+        position: relative;
+        z-index: 2;
+        width: 680px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 21px;
+        padding: 7px 12px;
+        border: 1px solid rgba(169, 189, 210, 0.19);
+        border-radius: 999px;
+        color: #c9dded;
+        background: rgba(7, 22, 39, 0.45);
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow b {
+        color: #00d9ff;
+        font-weight: 500;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      h1 .line1 {
+        display: block;
+        font-size: 42px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+
+      h1 .line2 {
+        display: block;
+        font-size: 100px;
+        line-height: 0.88;
+        background: linear-gradient(102deg, #effdff 4%, #86edff 33%, #00d9ff 61%, #4a9bff 84%, #a58aff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 30px rgba(0, 217, 255, 0.13));
+      }
+
+      h1 .line3 {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 12px;
+        font-size: 33px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        line-height: 1;
+        color: #e9f6ff;
+      }
+
+      h1 .line3::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, #00d9ff, transparent);
+      }
+
+      .subline {
+        max-width: 540px;
+        margin-top: 25px;
+        color: #a7bdcf;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 25px;
+      }
+
+      .chips span {
+        padding: 7px 11px;
+        border: 1px solid rgba(169, 189, 210, 0.15);
+        border-radius: 7px;
+        color: rgba(220, 239, 251, 0.75);
+        background: rgba(7, 20, 37, 0.35);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .lens-wrap {
+        position: absolute;
+        top: 50%;
+        right: -60px;
+        width: 520px;
+        height: 520px;
+        transform: translateY(-50%);
+      }
+
+      .lens-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 217, 255, 0.15), rgba(8, 123, 255, 0.09) 38%, transparent 69%);
+        filter: blur(13px);
+      }
+
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 217, 255, 0.2);
+      }
+
+      .ring.outer {
+        inset: 28px;
+        border-style: dashed;
+        border-color: rgba(0, 217, 255, 0.18);
+      }
+
+      .ring.mid {
+        inset: 104px;
+        border-color: rgba(117, 75, 255, 0.28);
+      }
+
+      .ring.inner {
+        inset: 168px;
+        border-color: rgba(0, 217, 255, 0.23);
+        box-shadow: inset 0 0 50px rgba(0, 217, 255, 0.08);
+      }
+
+      .ring.outer::before,
+      .ring.outer::after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #00d9ff;
+        box-shadow: 0 0 15px rgba(0, 217, 255, 0.9);
+      }
+
+      .ring.outer::before {
+        top: 62px;
+        right: 10px;
+      }
+
+      .ring.outer::after {
+        bottom: 35px;
+        left: 49px;
+      }
+
+      .core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 200px;
+        height: 200px;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(0, 217, 255, 0.28);
+        border-radius: 50%;
+        background: radial-gradient(circle at 42% 35%, rgba(17, 87, 132, 0.4), rgba(4, 15, 27, 0.84) 65%);
+        box-shadow: inset 0 0 50px rgba(0, 217, 255, 0.08), 0 0 70px rgba(0, 119, 255, 0.16);
+      }
+
+      .core-plate {
+        display: grid;
+        place-items: center;
+        width: 112px;
+        height: 102px;
+        padding: 10px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #ffffff, #eef9ff);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      }
+
+      .core-plate img {
+        display: block;
+        width: 88px;
+        height: auto;
+      }
+
+      .core small {
+        display: block;
+        margin-top: 9px;
+        color: rgba(190, 222, 240, 0.68);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 7px;
+        letter-spacing: 0.2em;
+      }
+
+      .chip {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 15px;
+        border: 1px solid rgba(169, 189, 210, 0.2);
+        border-radius: 12px;
+        background: rgba(4, 15, 27, 0.8);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(15px);
+      }
+
+      .chip .label {
+        color: #00d9ff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 7px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .chip .value {
+        margin-top: 4px;
+        color: #eaf9ff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+      }
+
+      .chip.coverage {
+        top: 103px;
+        left: 0;
+      }
+
+      .chip.speed {
+        right: 6px;
+        bottom: 137px;
+        align-items: flex-end;
+      }
+
+      .chip.speed .value {
+        font-size: 43px;
+        font-weight: 500;
+        letter-spacing: -0.07em;
+        line-height: 1;
+      }
+
+      .chip.speed .value small {
+        color: #00d9ff;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+
+      .chip.speed .caption {
+        margin-top: 3px;
+        color: rgba(169, 189, 210, 0.52);
+        font-size: 8px;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 20px;
+        border-top: 1px solid rgba(169, 189, 210, 0.15);
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: rgba(169, 189, 210, 0.52);
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .footer-left i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #00d9ff;
+        box-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+      }
+
+      .footer-right {
+        color: rgba(222, 241, 253, 0.66);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="grain"></div>
+
+    <svg class="fiber" viewBox="0 0 1200 630" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="fa" x1="0" y1="630" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#754BFF" stop-opacity="0" />
+          <stop offset=".33" stop-color="#087BFF" stop-opacity=".75" />
+          <stop offset=".72" stop-color="#00D9FF" stop-opacity=".9" />
+          <stop offset="1" stop-color="#00D9FF" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="fb" x1="0" y1="300" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#087BFF" stop-opacity="0" />
+          <stop offset=".45" stop-color="#754BFF" stop-opacity=".55" />
+          <stop offset="1" stop-color="#00D9FF" stop-opacity="0" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="6" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <path d="M-100 570C270 460 410 220 1280 88" stroke="url(#fa)" stroke-width="1.2" />
+      <path d="M-100 602C300 500 470 310 1280 220" stroke="url(#fb)" stroke-width="1" />
+      <path d="M-100 628C370 560 500 445 1280 405" stroke="url(#fa)" stroke-width=".7" opacity=".6" />
+      <circle cx="940" cy="177" r="3" fill="#D8FAFF" filter="url(#glow)" />
+      <circle cx="1092" cy="143" r="2.2" fill="#00D9FF" />
+      <circle cx="822" cy="271" r="1.8" fill="#8E8BFF" />
+      <circle cx="1108" cy="381" r="1.8" fill="#00D9FF" opacity=".7" />
+    </svg>
+
+    <div class="content">
+      <div class="top">
+        <div class="brand">
+          <div class="brand-plate">
+            <img src="../public/brand/lnorte-logo.png" alt="LNORTE S.A.S. Telecomunicaciones" />
+          </div>
+        </div>
+        <div class="location"><i></i> Chitagá · Norte de Santander · Colombia</div>
+      </div>
+
+      <div class="main">
+        <div class="copy">
+          <div class="eyebrow"><b>●</b> Internet para Chitagá y la región <span style="color: rgba(169,189,210,.45)">/</span> Fibra óptica + inalámbrico</div>
+          <h1>
+            <span class="line1">EL FUTURO DE</span>
+            <span class="line2">INTERNET</span>
+            <span class="line3">COMIENZA AQUÍ</span>
+          </h1>
+          <p class="subline">
+            Conectamos hogares, familias y empresas con soluciones de Internet mediante fibra óptica y
+            tecnología inalámbrica en Chitagá y sus alrededores.
+          </p>
+          <div class="chips">
+            <span>Chitagá</span><span>Cácota</span><span>Bábega</span><span>Hasta 300 Mbps</span>
+          </div>
+        </div>
+
+        <div class="lens-wrap">
+          <div class="lens-glow"></div>
+          <div class="ring outer"></div>
+          <div class="ring mid"></div>
+          <div class="ring inner"></div>
+
+          <div class="core">
+            <span class="core-plate">
+              <img src="../public/brand/lnorte-mark.png" alt="" />
+            </span>
+            <small>NODO CENTRAL</small>
+          </div>
+
+          <div class="chip coverage">
+            <span class="label">Zonas de cobertura</span>
+            <span class="value">Chitagá · Cácota · Bábega</span>
+          </div>
+
+          <div class="chip speed">
+            <span class="label">Hasta</span>
+            <span class="value">300 <small>Mbps</small></span>
+            <span class="caption">zona urbana</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-left"><i></i> Conectamos tu mundo con el futuro</div>
+        <div class="footer-right">WhatsApp +57 322 456 2025</div>
+      </div>
+    </div>
+  </body>
+</html>
