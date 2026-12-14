@@ -7,6 +7,8 @@ El proyecto es una web comercial de una sola página, construida con React, Type
 identidad visual propia, animaciones avanzadas, diseño responsive y contratación directa por
 WhatsApp. No incluye formularios simulados ni un backend innecesario.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/traitinir/Lnorte)
+
 ## Vista previa
 
 ![Vista previa de escritorio de LNORTE](docs/preview-desktop.jpg)
